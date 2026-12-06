@@ -8,8 +8,26 @@ let sb = null;
 
 export const isDemo = false;
 
+// The Supabase library: the file exactly as published on npm (never changes for this version),
+// locked by its SHA-384 hash, so the browser refuses it if anyone tampers with the copy on the CDN.
+const SUPABASE_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+const SUPABASE_LIB_SRI = 'sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o';
+
+function loadSupabaseLib() {
+  if (window.supabase?.createClient) return Promise.resolve(window.supabase);
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = SUPABASE_LIB;
+    s.integrity = SUPABASE_LIB_SRI;
+    s.crossOrigin = 'anonymous';
+    s.onload = () => resolve(window.supabase);
+    s.onerror = () => reject(new Error('lib_failed'));
+    document.head.appendChild(s);
+  });
+}
+
 export async function init() {
-  const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm');
+  const { createClient } = await loadSupabaseLib();
   sb = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { db: { schema: SUPABASE_SCHEMA } });
 }
 

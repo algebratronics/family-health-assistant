@@ -6,6 +6,8 @@
 import { prepareFile } from './files.js';
 
 const LIB = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+// SHA-384 of that exact npm file: the browser refuses a tampered copy.
+const LIB_SRI = 'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F';
 const PATHS = {
   workerPath: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
   corePath: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
@@ -129,6 +131,8 @@ function loadLib() {
   libPromise ||= new Promise((resolve, reject) => {
     const s = document.createElement('script');
     s.src = LIB;
+    s.integrity = LIB_SRI;
+    s.crossOrigin = 'anonymous';
     s.onload = () => resolve(window.Tesseract);
     s.onerror = () => { libPromise = null; reject(Object.assign(new Error('read_offline'), { code: 'read_offline' })); };
     document.head.appendChild(s);

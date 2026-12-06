@@ -81,6 +81,12 @@ app replaces it as a demo); its lessons apply where they fit.
   encrypted with the family key, refreshed after every change, deleted on sign out. They open
   offline from the offline screen. On phones the header hides the app name (icon only) to fit
   the household switcher and the red Emergency button.
+- 2026-12-07: libraries locked. Supabase now loads from the npm UMD file
+  (`@supabase/supabase-js@2.45.4/dist/umd/supabase.js`, not the generated `+esm` build) with an
+  SRI hash; tesseract.min.js has one too. index.html has a Content-Security-Policy that allows only
+  this site, cdn.jsdelivr.net, Google Fonts and the Supabase project (plus blob: workers and wasm for
+  the box reader). When upgrading a library, recompute its sha384 and add any new host to the CSP.
+  sw.js VERSION fha-v8.
 
 ## Status
 - Phase 1 built and clicked through in demo mode (Arabic + English, 375 px) on 2026-11-24:
