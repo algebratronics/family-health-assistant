@@ -86,7 +86,7 @@ app replaces it as a demo); its lessons apply where they fit.
   SRI hash; tesseract.min.js has one too. index.html has a Content-Security-Policy that allows only
   this site, cdn.jsdelivr.net, Google Fonts and the Supabase project (plus blob: workers and wasm for
   the box reader). When upgrading a library, recompute its sha384 and add any new host to the CSP.
-  sw.js VERSION fha-v8.
+  The box reader also needs data: in connect-src (its wasm loader). sw.js VERSION fha-v9.
 
 ## Status
 - Phase 1 built and clicked through in demo mode (Arabic + English, 375 px) on 2026-11-24:
